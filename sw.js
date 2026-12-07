@@ -1,5 +1,5 @@
 // Snarkflix Service Worker - Enhanced Caching and Offline Support
-const CACHE_NAME = 'snarkflix-v4-2026-10-30-1200';
+const CACHE_NAME = 'snarkflix-v4-2026-12-07-1315';
 const OFFLINE_PAGE = '/offline.html';
 const urlsToCache = [
     '/',

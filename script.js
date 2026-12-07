@@ -249,6 +249,7 @@ function setHomeVisible(visible) {
 let reviewsGrid;
 let loadMoreBtn;
 let currentPage = 1;
+let snarkflixHasEntered = false;
 const reviewsPerPage = 12; // divisible by 2, 3 and 4 so the grid never ends on a ragged row
 let currentSort = 'latest';
 let currentCategory = 'all';
@@ -621,11 +622,16 @@ function loadReviews(page = 1, category = currentCategory, searchTerm = currentS
             reviewsToShow.forEach((review, index) => {
                 const reviewElement = createReviewElement(review);
                 // Add animation delay based on index for staggered effect
-                reviewElement.style.animationDelay = `${Math.min(index, 8) * 0.04}s`;
+                // One entrance, on first load only; filtering and "Load more" just swap content
+                if (!snarkflixHasEntered && index < 6) {
+                    reviewElement.classList.add('sf-card--enter');
+                    reviewElement.style.animationDelay = `${index * 0.05}s`;
+                }
                 fragment.appendChild(reviewElement);
             });
             // Append fragment in one operation for better performance
             reviewsGrid.appendChild(fragment);
+            snarkflixHasEntered = true;
             
             // Store all filtered reviews for progress indicator
             allFilteredReviews = filteredReviews;
@@ -976,29 +982,6 @@ function setLoadMoreButtonLoading(isLoading) {
     }
 }
 
-// Ripple effect for buttons
-function addRippleEffect(button, event) {
-    const ripple = document.createElement('span');
-    const rect = button.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height);
-    const x = event.clientX - rect.left - size / 2;
-    const y = event.clientY - rect.top - size / 2;
-    
-    ripple.style.width = ripple.style.height = size + 'px';
-    ripple.style.left = x + 'px';
-    ripple.style.top = y + 'px';
-    ripple.classList.add('snarkflix-ripple');
-    
-    button.style.position = 'relative';
-    button.style.overflow = 'hidden';
-    button.appendChild(ripple);
-    
-    setTimeout(() => {
-        ripple.remove();
-        button.style.overflow = '';
-    }, 600);
-}
-
 // Recent searches functionality
 function saveRecentSearch(term) {
     if (!term || term.trim().length < 2) return;
@@ -1063,7 +1046,6 @@ function setupEventListeners() {
     // Load more button
     if (loadMoreBtn) {
         loadMoreBtn.addEventListener('click', (e) => {
-            addRippleEffect(e.target, e);
             setLoadMoreButtonLoading(true);
             loadReviews(currentPage + 1, currentCategory, currentSearchTerm, currentSort, currentScoreFilter, currentYearFilter).then(() => {
                 setLoadMoreButtonLoading(false);

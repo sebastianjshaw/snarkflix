@@ -24,6 +24,13 @@ describe('Instagram captions', () => {
         }
     });
 
+    test('the f-word is asterisked on Instagram', () => {
+        for (const r of reviews) {
+            expect(lib.buildCaption(r)).not.toMatch(/fuck/i);
+            expect(lib.quoteTagline(r.tagline)).not.toMatch(/fuck/i);
+        }
+    });
+
     test('content warnings are carried into the caption', () => {
         const flagged = reviews.find((r) => r.contentNotes);
         expect(lib.buildCaption(flagged)).toContain('Content warning:');

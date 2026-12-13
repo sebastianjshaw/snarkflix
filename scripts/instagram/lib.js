@@ -20,12 +20,15 @@ const SEED = 'snarkflix-instagram-v1';
 const cardPath = (review) => `images/instagram/${review.id}.jpg`;
 const manifestPath = path.join(ROOT, 'images', 'instagram', 'cards.json');
 
+/** Instagram is prudish; the site keeps the word as written. */
+const censor = (text) => String(text).replace(/fuck/gi, 'F*CK');
+
 /** Changes whenever anything drawn on the card changes. */
 function cardHash(review) {
     const image = fs.readFileSync(path.join(ROOT, review.imageUrl));
     return crypto.createHash('sha1')
         .update(JSON.stringify([CARD_DESIGN, review.title, review.releaseYear, review.category,
-            review.aiScore, review.tagline]))
+            review.aiScore, censor(review.tagline)]))
         .update(image)
         .digest('hex');
 }
@@ -45,7 +48,7 @@ function truncate(text, max) {
 }
 
 function quoteTagline(tagline) {
-    return `“${String(tagline).trim().replace(/^["“]+|["”]+$/g, '')}”`;
+    return `“${censor(tagline).trim().replace(/^["“]+|["”]+$/g, '')}”`;
 }
 
 /** The summary without the site's "tldr:" lead-in. The tagline is already on the card. */
@@ -59,13 +62,13 @@ function buildCaption(review) {
     const title = T.titleNoYear(review.title).replace(/\bUnrated\b/i, '').trim();
     const tags = ['#snarkflix', '#filmreview', '#moviereview', hashtag(review.category), hashtag(title)]
         .filter((t, i, all) => t && t.length <= 30 && all.indexOf(t) === i);
-    return [
+    return censor([
         `${review.title}: ${review.aiScore}/100, ${T.bandFor(review.aiScore).label}`,
         truncate(plainSummary(review.aiSummary), 500),
         notes.length ? `Content warning: ${notes.join(', ').toLowerCase()}.` : '',
         `Full review: snarkflix.com/review/${review.id}`,
         tags.join(' ')
-    ].filter(Boolean).join('\n\n');
+    ].filter(Boolean).join('\n\n'));
 }
 
 const emptyState = () => ({ version: 1, cycle: 1, posted: [], everPosted: [] });
@@ -111,6 +114,6 @@ function recordPost(state, review, mediaId, postedAt) {
 }
 
 module.exports = {
-    ROOT, SITE, BACKLOG_MAX_ID, cardPath, manifestPath, cardHash, buildCaption, quoteTagline,
+    ROOT, SITE, BACKLOG_MAX_ID, cardPath, manifestPath, cardHash, censor, buildCaption, quoteTagline,
     emptyState, normalizeState, pickNext, recordPost
 };

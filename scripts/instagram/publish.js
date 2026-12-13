@@ -13,7 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const reviews = require('../../reviews-data.js');
-const { SITE, cardPath, buildCaption, emptyState, normalizeState, pickNext, recordPost } = require('./lib.js');
+const { SITE, cardPath, censor, buildCaption, emptyState, normalizeState, pickNext, recordPost } = require('./lib.js');
 
 const GRAPH_VERSION = process.env.INSTAGRAM_GRAPH_VERSION || 'v23.0';
 const MAX_TRIES = 5;
@@ -72,7 +72,7 @@ async function publish(review, caption, userId, token) {
     const container = await graph('POST', `${userId}/media`, {
         image_url: `${SITE}/${cardPath(review)}`,
         caption,
-        alt_text: `${review.title}: SnarkAI score ${review.aiScore} out of 100. ${review.tagline}`.slice(0, 1000)
+        alt_text: censor(`${review.title}: SnarkAI score ${review.aiScore} out of 100. ${review.tagline}`).slice(0, 1000)
     }, token);
     for (let i = 0; ; i++) {
         const { status_code: status } = await graph('GET', container.id, { fields: 'status_code' }, token);

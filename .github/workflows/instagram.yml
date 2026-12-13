@@ -1,0 +1,84 @@
+name: Instagram post
+
+# Posts the next review card to Instagram once a week. See docs/instagram-autopost.md.
+#
+# There is deliberately no `schedule:` here: a Cloudflare Worker (ops/instagram-trigger)
+# starts this through workflow_dispatch with live=true, as on Tog's Trek. A live run
+# does nothing unless the repository variable INSTAGRAM_POSTING_ENABLED is "true",
+# which is the pause switch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Post for real. Leave unticked for a dry run that posts nothing."
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: ${{ !inputs.live || vars.INSTAGRAM_POSTING_ENABLED == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      LIVE: ${{ inputs.live }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # What has been posted lives on its own branch, so saving it does not
+      # redeploy the site.
+      - name: Load posting state
+        run: |
+          mkdir -p "$RUNNER_TEMP/state"
+          code=0
+          git ls-remote --exit-code --heads origin instagram-state > /dev/null || code=$?
+          if [ "$code" = "0" ]; then
+            git fetch origin instagram-state:instagram-state
+            git show instagram-state:state.json > "$RUNNER_TEMP/state/state.json"
+          elif [ "$code" != "2" ]; then
+            echo "Could not check for saved state." && exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Post the next review
+        run: |
+          if [ "$LIVE" = "true" ]; then
+            node scripts/instagram/publish.js --post --state "$RUNNER_TEMP/state/state.json"
+          else
+            node scripts/instagram/publish.js --state "$RUNNER_TEMP/state/state.json"
+          fi
+
+      - name: Save posting state
+        if: ${{ always() && env.LIVE == 'true' }}
+        run: |
+          [ -f "$RUNNER_TEMP/state/state.json" ] || exit 0
+          git config user.name "snarkflix-instagram-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git show-ref --verify --quiet refs/heads/instagram-state; then
+            git worktree add "$RUNNER_TEMP/wt" instagram-state
+          else
+            git worktree add --detach "$RUNNER_TEMP/wt"
+            git -C "$RUNNER_TEMP/wt" checkout --orphan instagram-state
+            git -C "$RUNNER_TEMP/wt" rm -rf . > /dev/null 2>&1 || true
+          fi
+          cp "$RUNNER_TEMP/state/state.json" "$RUNNER_TEMP/wt/state.json"
+          cd "$RUNNER_TEMP/wt"
+          git add state.json
+          if git diff --cached --quiet; then
+            echo "State unchanged."
+          else
+            git commit -m "Instagram posting state [skip ci]"
+            git push origin instagram-state
+          fi

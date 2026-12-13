@@ -6,3 +6,4 @@ coverage/
 
 # Launch video working files (/brag)
 brag-output*/
+.instagram-state.json

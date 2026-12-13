@@ -146,7 +146,7 @@ collapses my text behind the warning. I choose both.
    actor likenesses) in `images/reviews/<lowercase-slug>/header-<slug>.png`.
 3. Add the entry at the end of `reviews-data.js` with the next free `id`, then make
    the responsive WebP images.
-4. Run `npm run build` and `npm test`.
+4. Run `npm run build`, `npm run cards` (the Instagram card) and `npm test`.
 5. List anything drafted for me (score, tagline, summary, category, tags).
 6. Commit. Push when I'm happy.
 

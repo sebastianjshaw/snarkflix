@@ -1,0 +1,8 @@
+name = "snarkflix-instagram-trigger"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+
+# UTC. 17:00 on Friday in Sweden is 15:00 UTC in summer and 16:00 UTC in winter;
+# worker.mjs lets through only the one that matches.
+[triggers]
+crons = ["0 15 * * FRI", "0 16 * * FRI"]

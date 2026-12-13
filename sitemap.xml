@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://snarkflix.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -396,6 +396,13 @@
     <loc>https://snarkflix.com/review/60</loc>
     <lastmod>2026-11-15</lastmod>
     <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <!-- Review: The Toxic Avenger Unrated (2025) -->
+  <url>
+    <loc>https://snarkflix.com/review/61</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>

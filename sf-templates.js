@@ -53,6 +53,7 @@
             "images/reviews/the-odyssey-2026/header-the-odyssey-2026.webp": "standard",
             "images/reviews/the-suicide-squad/header-the-suicide-squad.webp": "legacy",
             "images/reviews/the-super-mario-bros-movie-2023/header-the-super-mario-bros-movie-2023.webp": "legacy",
+            "images/reviews/the-toxic-avenger-2023/header-the-toxic-avenger-2023.webp": "standard",
             "images/reviews/thunderbolts-2025/header-thunderbolts-2025.webp": "legacy",
             "images/reviews/wonka-2024/header-wonka-2024.webp": "legacy",
             "images/reviews/zootopia-2016/header-zootopia-2016.webp": "legacy"

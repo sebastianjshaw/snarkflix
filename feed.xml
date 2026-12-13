@@ -4,10 +4,19 @@
   <link href="https://snarkflix.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://snarkflix.com/" rel="alternate" type="text/html"/>
   <id>https://snarkflix.com/feed.xml</id>
-  <updated>2026-11-15T12:00:00.000Z</updated>
+  <updated>2026-12-13T12:00:00.000Z</updated>
   <subtitle>First-person film reviews — British English.</subtitle>
   <rights>© Snarkflix</rights>
   <generator uri="https://snarkflix.com/">Snarkflix static generator</generator>
+  <entry>
+    <title>The Toxic Avenger Unrated (2025)</title>
+    <link href="https://snarkflix.com/review/61" rel="alternate" type="text/html"/>
+    <id>https://snarkflix.com/review/61</id>
+    <updated>2026-12-13T12:00:00.000Z</updated>
+    <published>2026-12-13T12:00:00.000Z</published>
+    <author><name>Snarkflix</name></author>
+    <summary type="html">&lt;p&gt;A forty-years-later remake that can&apos;t decide whether it&apos;s silly or serious. Peter Dinklage&apos;s Winston gets a very Troma mutation trip and, once the explosions and torture arrive, the film finds its feet, but that takes an hour of the 1h45. The background characters get the best lines, the cast is surprisingly good, and the tropes have been done repeatedly since 1984. Not a bad film really, but it never nails its point of view.&lt;/p&gt; &lt;p&gt;&lt;small&gt;Theatrical release (approx.): 2025-07-01&lt;/small&gt;&lt;/p&gt;</summary>
+  </entry>
   <entry>
     <title>Coyote vs Acme (2026)</title>
     <link href="https://snarkflix.com/review/60" rel="alternate" type="text/html"/>

@@ -718,4 +718,13 @@
       <image:license>https://snarkflix.com</image:license>
     </image:image>
   </url>
+  <url>
+    <loc>https://snarkflix.com/review/62</loc>
+    <image:image>
+      <image:loc>https://snarkflix.com/images/reviews/companion-2025/header-companion-2025.webp</image:loc>
+      <image:title>Companion (2025) Movie Review Poster</image:title>
+      <image:caption>Official movie poster for Companion (2025) - Sci-fi film review on Snarkflix</image:caption>
+      <image:license>https://snarkflix.com</image:license>
+    </image:image>
+  </url>
 </urlset>

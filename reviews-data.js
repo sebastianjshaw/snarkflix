@@ -885,6 +885,20 @@ const snarkflixReviews = [
         category: "horror",
         imageUrl: "images/reviews/the-toxic-avenger-2023/header-the-toxic-avenger-2023.webp",
         youtubeTrailer: "https://www.youtube.com/watch?v=DcjQnXbJw-A"
+    },
+    {
+        id: 62,
+        title: "Companion (2025)",
+        releaseYear: 2025,
+        publishDate: "Dec 24, 2026",
+        readingDuration: "1 min read",
+        aiScore: 40,
+        aiSummary: "tldr: A super weird film about stupid people with a stupid plan, and a clumsy mafia twist. It wants to be a sharp take on incels, and the strong cast try their best, but it needs a better script and director. A low quality version of Humans.",
+        tagline: "What if it was socially appropriate to bring your vibrator to dinner?",
+        content: "Super weird movie. It is brave enough to ask the question no one else ever wanted answered: \"What if it was socially appropriate to bring your vibrator to dinners with friends and insist everyone talks to it?\"\n\nThe main character sets his sex-bot's intelligence to 40% (100% is an Ivy League graduate, 0% is an automaton) and it is still his intellectual equal.\n\nThe plan is stupid, the people are stupid.\n\nGuillermo's sex robot dresses as a vampire when they meet. Which is hilarious.\n\nThe car's voice ID is defeated by a voice modulator. Which is insane.\n\nThere's a really obvious and clumsy twist with the mafia guy.\n\nIt's trying to be a sharp commentary on incels, and it could be with a better script and director. It's a shame because the cast are really strong and are trying their best with what they're given.\n\n\"Everything she sees and hears is recorded and can be accessed by our company.\" Yeah, no one would buy these sex robots.\n\nBasically this is a low quality version of Humans.",
+        category: "sci-fi",
+        imageUrl: "images/reviews/companion-2025/header-companion-2025.webp",
+        youtubeTrailer: "https://www.youtube.com/watch?v=jM8L7Xvso5Y"
     }
 ];
 

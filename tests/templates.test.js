@@ -121,6 +121,14 @@ describe('article', () => {
     });
 });
 
+describe('inline links', () => {
+    test('links a phrase to a local image and leaves other brackets alone', () => {
+        const html = T.proseHTML(review({ content: 'See [the <page>](images/x/y.png) [sic] [bad](javascript:alert).' }));
+        expect(html).toContain('<a href="/images/x/y.png" target="_blank" rel="noopener">the &lt;page&gt;</a>');
+        expect(html).toContain('[sic] [bad](javascript:alert).');
+    });
+});
+
 describe('boxed asides', () => {
     test('render a [BOX:] paragraph as an escaped aside', () => {
         const html = T.proseHTML(review({ content: 'Before.\n\n[BOX:Missing] Storm & <Rogue>.\n\nAfter.' }));

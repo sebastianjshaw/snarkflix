@@ -400,6 +400,14 @@
      * "[BOX:Heading] text" paragraphs become a boxed aside,
      * and any extra images (additionalImage / additionalImages) are spread through the text.
      */
+    /** Escapes a paragraph, turning "[label](images/... or https://...)" into a link. */
+    function inlineHTML(text, ctx) {
+        return esc(text).replace(/\[([^\[\]]+)\]\(((?:https?:\/\/|images\/)[^\s()]+)\)/g, function (all, label, href) {
+            var url = /^https?:/.test(href) ? href : esc(ctx.assetUrl(href));
+            return '<a href="' + url + '" target="_blank" rel="noopener">' + label + '</a>';
+        });
+    }
+
     function proseHTML(review, ctx) {
         ctx = defaults(ctx);
         var title = headingTitle(review);
@@ -437,8 +445,8 @@
         var next = 0;
         blocks.forEach(function (b, i) {
             if (b.figure) out += figure(b.figure);
-            else if (b.heading) out += '<aside class="sf-box"><p><strong class="sf-box__label">' + esc(b.heading) + '</strong> ' + esc(b.text) + '</p></aside>';
-            else out += '<p>' + esc(b.text) + '</p>';
+            else if (b.heading) out += '<aside class="sf-box"><p><strong class="sf-box__label">' + esc(b.heading) + '</strong> ' + inlineHTML(b.text, ctx) + '</p></aside>';
+            else out += '<p>' + inlineHTML(b.text, ctx) + '</p>';
             if (positions.indexOf(i) !== -1 && next < extras.length) {
                 out += figure(extras[next]);
                 next += 1;

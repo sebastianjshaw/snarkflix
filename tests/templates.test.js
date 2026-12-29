@@ -121,6 +121,15 @@ describe('article', () => {
     });
 });
 
+describe('boxed asides', () => {
+    test('render a [BOX:] paragraph as an escaped aside', () => {
+        const html = T.proseHTML(review({ content: 'Before.\n\n[BOX:Missing] Storm & <Rogue>.\n\nAfter.' }));
+        expect(html).toContain('<aside class="sf-box">');
+        expect(html).toContain('Storm &amp; &lt;Rogue&gt;.');
+        expect(html).not.toContain('[BOX');
+    });
+});
+
 describe('content warnings', () => {
     const tagged = (over = {}) => review({ contentNotes: ['sexual-violence', 'animal-death'], ...over });
 

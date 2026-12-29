@@ -28,6 +28,7 @@
         "variants": {
             "images/reviews/28-years-later-2025/header-28-years-later-2025.webp": "standard",
             "images/reviews/avatar-the-way-of-water-2022/header-avatar-the-way-of-water-2022.png": "legacy",
+            "images/reviews/avengers-doomsday-2026/header-avengers-doomsday-2026.webp": "standard",
             "images/reviews/backrooms-2026/header-backrooms-2026.webp": "standard",
             "images/reviews/black-widow-2021/header-black-widow.webp": "legacy",
             "images/reviews/care-2018/header-care-2018.webp": "standard",
@@ -396,6 +397,7 @@
 
     /**
      * Review body as paragraphs. Standalone "[IMAGE:path]" paragraphs become figures,
+     * "[BOX:Heading] text" paragraphs become a boxed aside,
      * and any extra images (additionalImage / additionalImages) are spread through the text.
      */
     function proseHTML(review, ctx) {
@@ -413,6 +415,8 @@
         var blocks = paras.map(function (p) {
             var m = p.match(/^\[IMAGE:([^\]]+)\]$/);
             if (m) { inlineUsed.push(m[1]); return { figure: m[1] }; }
+            var box = p.match(/^\[BOX:([^\]]+)\]\s*([\s\S]+)$/);
+            if (box) return { heading: box[1], text: box[2] };
             return { text: p };
         });
 
@@ -432,7 +436,9 @@
         var out = '';
         var next = 0;
         blocks.forEach(function (b, i) {
-            out += b.figure ? figure(b.figure) : '<p>' + esc(b.text) + '</p>';
+            if (b.figure) out += figure(b.figure);
+            else if (b.heading) out += '<aside class="sf-box"><p><strong class="sf-box__label">' + esc(b.heading) + '</strong> ' + esc(b.text) + '</p></aside>';
+            else out += '<p>' + esc(b.text) + '</p>';
             if (positions.indexOf(i) !== -1 && next < extras.length) {
                 out += figure(extras[next]);
                 next += 1;

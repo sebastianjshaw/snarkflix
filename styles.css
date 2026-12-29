@@ -1222,6 +1222,24 @@ ol {
     font-weight: 600;
 }
 
+.sf-box {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sf-line-strong);
+    border-radius: var(--sf-radius-sm);
+    color: var(--sf-ink-2);
+    font-size: 0.9375rem;
+}
+
+.sf-box p {
+    margin: 0;
+}
+
+.sf-box__label {
+    display: block;
+    color: var(--sf-ink);
+}
+
 .sf-gate {
     margin: -1rem 0 2rem;
 }

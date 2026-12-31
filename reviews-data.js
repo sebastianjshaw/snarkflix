@@ -914,6 +914,21 @@ const snarkflixReviews = [
         category: "action",
         imageUrl: "images/reviews/avengers-doomsday-2026/header-avengers-doomsday-2026.webp",
         youtubeTrailer: "https://www.youtube.com/watch?v=irVNGjRFZGk"
+    },
+    {
+        id: 64,
+        title: "Ray Gunn (2026)",
+        releaseYear: 2026,
+        theatricalReleaseISO: "2026-12-04",
+        publishDate: "Dec 31, 2026",
+        readingDuration: "3 min read",
+        aiScore: 60,
+        aiSummary: "tldr: A solid hard-boiled mystery with a stellar cast, in a glossy 3D world that's tonally wrong for it. Drags in the final 40 minutes, and KPop Demon Hunters got to the big climax first.",
+        tagline: "Chekhov's Ray Gun: the movie.",
+        content: "\"Chekhov's Ray Gun\": the movie. We see a teleporter gun in one of the earliest scenes and it's the tool used to solve the problem at the end. There's even some solid body horror when Ray's teleporter gun malfunctions.\n\nThe initial vibe is very Fifth Element. Cyberpunk but cleaner, more modern. There's a lot more aliens, so it also has a Clone Wars vibe. But the animation style is very, very Monsters, Inc. The tone is odd: he's clearly a 'hardbitten noir detective with a heart of gold', even down to the 'redhead bombshell' (Johansson), but the design of the city and aliens is clean, futuristic, hypermodern. It's tonally off for the story.\n\nIt's got some good lines. \"It's hard being the only honest players in a crooked game.\" 'Respectable, like human' is an early message: the aliens seem second class to humans. There's not much explanation as to why there is a hugely diverse selection of aliens on Earth, but discrimination against them is both open and socially acceptable. It's pushed aliens into criminal enterprise. A natural parallel to the situation minority groups find themselves in, but odd, as aliens present at this scale from so many planets must have options.\n\nWe get a pretty solid, hard-boiled detective investigation after the scam is revealed. The husband of Venus Nova, the 'Taylor Swift' of the future, is trying to frame her for having an affair with an alien so he gets a good divorce settlement. Ray wasn't supposed to be able to figure it out. They naturally become friends during his investigation, and she's got the redhead as an alter ego. It's a precursor to the shock twist that she's an alien. (Please note, I wrote this before that was shown, as it's telegraphed quite heavily.) When she talks about not being a commodity and reveals her alien nature, it's OK, but it's outdone by KPop Demon Hunters, even down to the singing. Brad Bird must have been pretty pissed off when his 30-year passion project's big climax was done a year or so earlier by another animated film.\n\nVenus beats the everloving shit out of the detective who tries to arrest her. Innocent or guilty, publicly kicking the police's ass and escaping is going to get you prison time at best. As a now-public minority, it might get her shot for resisting arrest.\n\nIt's a stellar cast, though heavy on famous over practised voice actors. The film is a passion project of Bird's. He's been trying to make it for nearly 30 years. It's a shame he didn't get to do it earlier; the animation would be a lot better as a proper drawn film rather than the overly polished 3D we get because it's much cheaper. Something akin to Batman: The Animated Series would look gorgeous. The film's two hours long, and drags in the final 40 minutes.\n\n\"You want art without artists. Entertainment without entertainers,\" Barry, Venus's husband, yells when he's arrested after his crimes are exposed. A more poignant line now than 30 years ago.",
+        category: "animation",
+        imageUrl: "images/reviews/ray-gunn-2026/header-ray-gunn-2026.webp",
+        youtubeTrailer: "https://www.youtube.com/watch?v=VL-xjzQFWsY"
     }
 ];
 

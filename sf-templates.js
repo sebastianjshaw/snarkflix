@@ -45,6 +45,7 @@
             "images/reviews/palm-springs-2020/header-palm-springs-2020.webp": "standard",
             "images/reviews/pitch-perfect/header-pitch-perfect.webp": "legacy",
             "images/reviews/project-hail-mary-2026/header-project-hail-mary-2026.webp": "standard",
+            "images/reviews/ray-gunn-2026/header-ray-gunn-2026.webp": "standard",
             "images/reviews/spider-man-brand-new-day-2026/header-spider-man-brand-new-day-2026.webp": "standard",
             "images/reviews/street-fighter-1994/header-street-fighter-1994.webp": "standard",
             "images/reviews/superman-2025/header-superman.webp": "standard",
